@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8fc;
+    color: #012a4a;
+    margin: 0;
+    padding: 20px;
+}
+
+h2, h3 {
+    text-align: center;
+    margin: 5px 0;
+}
+
+.count-info {
+    text-align: center;
+    font-weight: bold;
+    color: #014f86;
+    margin-bottom: 10px;
+}
+
+/* Tabela */
+table {
+    border-collapse: collapse;
+    width: 90%;
+    margin: 20px auto;
+    background-color: rgb(45, 94, 168);
+    box-shadow: 0px 2px 8px rgb(0, 0, 0);
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 10px;
+    text-align: center;
+}
+
+/* CabeÃ§alho */
+th {
+    background-color: #0004ff; /* Azul escuro */
+    color: rgb(255, 255, 255);
+}
+
+/* Linhas alternadas */
+tr:nth-child(even) td {
+    background-color: #6db6ff; /* Azul forte */
+    color: rgb(255, 255, 255);
+}
+
+/* Hover */
+tr:hover td {
+    background-color: #baadc5;
+    color: white;
+}
+
+/* novo*/ 
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.box {
+    width: 200px;
+    height: 200px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px
+    rgba(0,0,0,0.2);
+}
+
+.box:nth-child(2) {
+    background-color: #2196F3;
+}
+
+.box:nth-child(3) {
+    background-color: #FF5722;
+}     
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+   }
+
+   .box {
+    width: 200px;
+    height: 200px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px
+   rgba(0,0,0,0.2);
+    }
+
+    .box:nth-child(2) {
+        background-color: #2196F3;
+        }
+
+        .box:nth-child(3) {
+            background-color: #FF5722;
+            } 
