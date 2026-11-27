@@ -3,15 +3,15 @@ include'../../conectabanco.php';
 
 // Processa o formulário
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $idmacbernardo = $_POST["idmacbernardo"] ?? "";
+    $idmacpav = $_POST["idmacpav"] ?? "";
     $nome = $_POST["nome"] ?? "";
     $ativo = $_POST["ativo"] ?? "";
-    if (!empty($idmacbernardo) && !empty($nome)) {
-        $sql = "INSERT INTO macbernardo (idmacbernardo, nome, ativo)
-                VALUES (:idmacbernardo, :nome, :ativo)";
+    if (!empty($idmacpav) && !empty($nome)) {
+        $sql = "INSERT INTO macpav (idmacpav, nome, ativo)
+                VALUES (:idmacpav, :nome, :ativo)";
         
         $stmt = $conn->prepare($sql);
-        $stmt->bindParam(":idmacbernardo", $idmacbernardo);
+        $stmt->bindParam(":idmacpav", $idmacpav);
         $stmt->bindParam(":nome", $nome);
         $stmt->bindParam(":ativo", $ativo);
         $stmt->execute();
@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <!-- Formulário -->
         <form method="post" action="">
             <label>IdMAC:</label>
-            <input type="text" name="idmacbernardo" required><br><br>
+            <input type="text" name="idmacpav" required><br><br>
 
             <label>Nome:</label>
             <input type="text" name="nome" required><br><br>
@@ -50,28 +50,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // DELETE
 if (isset($_GET["delete"])) {
-    $idmacbernardo = $_GET["delete"];
-    $sql = "DELETE FROM macbernardo WHERE idmacbernardo = :idmacbernardo";
+    $idmacpav = $_GET["delete"];
+    $sql = "DELETE FROM macpav WHERE idmacpav = :idmacpav";
     $stmt = $conn->prepare($sql);
-    $stmt->bindParam(":idmacbernardo", $idmacbernardo);
+    $stmt->bindParam(":idmacpav", $idmacpav);
     $stmt->execute();
 }
 
 // UPDATE
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["acao"]) &&
 $_POST["acao"] === "update") {
-    $idmacbernardo = $_POST["idmacbernardo"];
+    $idmacpav = $_POST["idmacpav"];
     $novoNome = $_POST["novoNome"];
     $novoAtivo = $_POST["novoAtivo"];
 
-    $sql = "UPDATE macbernardo SET nome=:novoNome, ativo=:novoAtivo WHERE idmacbernardo = :idmacbernardo";
+    $sql = "UPDATE macpav SET nome=:novoNome, ativo=:novoAtivo WHERE idmacpav = :idmacpav";
     $stmt = $conn->prepare($sql);
-    $stmt->bindParam(":idmacbernardo", $idmacbernardo);
+    $stmt->bindParam(":idmacpav", $idmacpav);
     $stmt->bindParam(":novoNome", $novoNome);
     $stmt->bindParam(":novoAtivo", $novoAtivo);
     $stmt->execute();
 }
-$sql = 'SELECT idmacbernardo, nome, ativo FROM macbernardo';
+$sql = 'SELECT idmacpav, nome, ativo FROM macpav';
 $resultado = $conn->query($sql);
 foreach ($resultado as $row) {
     echo "<tr>";
@@ -80,7 +80,7 @@ foreach ($resultado as $row) {
             <!-- Formulário UPDATE -->
             <form method='post' action='' style='display:inline;'>
                 <input type='hidden' name='acao' value='update'>
-                <input type='hidden' name='idmacbernardo' value='$row[0]'>
+                <input type='hidden' name='idmacpav' value='$row[0]'>
                 <label>Nome:<input type='text' name='novoNome' value='$row[1]'>
                 <label>Ativo:<input type='text' name='novoAtivo' value='$row[2]'>
                 <button type='submit'>Atualizar</button>

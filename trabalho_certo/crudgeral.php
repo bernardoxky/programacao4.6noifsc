@@ -1,239 +1,113 @@
 <?php
 include '../../conectabanco.php';
 
-// Faz o PDO lançar exceção em erro de SQL (senão ele falha em silêncio)
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-$erro = "";
-
-try {
-    // ===== DELETE =====
-    if (isset($_GET["delete"])) {
-        $sql = "DELETE FROM combinabernardo WHERE idcombinabernardo = :id";
+if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST["acao"])) {
+    $nome = $_POST["nome"] ?? "";
+    $pinor = $_POST["pinor"] ?? "";
+    $pinog = $_POST["pinog"] ?? "";
+    $pinob = $_POST["pinob"] ?? "";
+    
+    if ($nome !== "" && $pinor !== "" && $pinog !== "" && $pinob !== "") {
+        
+        $sql = "INSERT INTO ledbernardo (nome, pinor, pinog, pinob)
+                VALUES (:nome, :pinor, :pinog, :pinob)";
+        
         $stmt = $conn->prepare($sql);
-        $stmt->bindValue(":id", $_GET["delete"]);
+        $stmt->bindParam(":nome", $nome);
+        $stmt->bindParam(":pinor", $pinor);
+        $stmt->bindParam(":pinog", $pinog);
+        $stmt->bindParam(":pinob", $pinob);
         $stmt->execute();
-
-        header("Location: " . $_SERVER['PHP_SELF'] . "?status=deletado");
-        exit();
+        
+        header("Location: ".$_SERVER['PHP_SELF']."?status=sucesso");
+        exit();        
+    } else {
+        echo "<p>Preencha todos os campos.</p>";
     }
-
-    // ===== UPDATE =====
-    if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["acao"] ?? "") === "update") {
-        $id     = $_POST["idaltera"] ?? "";
-        $painel = $_POST["novopainel"] ?? "";
-        $mac    = $_POST["novomac"] ?? "";
-        $led    = $_POST["novoled"] ?? "";
-        $ledr   = $_POST["novoledr"] ?? "";
-        $ledg   = $_POST["novoledg"] ?? "";
-        $ledb   = $_POST["novoledb"] ?? "";
-
-        if ($id !== "" && $painel !== "" && $mac !== "" && $led !== "" && $ledr !== "" && $ledg !== "" && $ledb !== "") {
-            $sql = "UPDATE combinabernardo
-                    SET painelbernardo_idpainelbernardo = :painel,
-                        macbernardo_idmacbernardo = :mac,
-                        ledbernardo_idledbernardo = :led,
-                        ledr = :ledr,
-                        ledg = :ledg,
-                        ledb = :ledb
-                    WHERE idcombinabernardo = :id";
-            $stmt = $conn->prepare($sql);
-            $stmt->bindValue(":painel", $painel);
-            $stmt->bindValue(":mac", $mac);
-            $stmt->bindValue(":led", $led);
-            $stmt->bindValue(":ledr", $ledr);
-            $stmt->bindValue(":ledg", $ledg);
-            $stmt->bindValue(":ledb", $ledb);
-            $stmt->bindValue(":id", $id);
-            $stmt->execute();
-
-            // MySQL devolve 0 linhas afetadas quando os valores enviados são iguais aos já salvos
-            $resultadoUpdate = $stmt->rowCount() > 0 ? "atualizado" : "semalteracao";
-
-            header("Location: " . $_SERVER['PHP_SELF'] . "?status=" . $resultadoUpdate);
-            exit();
-        } else {
-            $erro = "Preencha todos os campos para atualizar.";
-        }
-    }
-
-    // ===== INSERT =====
-    if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST["acao"])) {
-        $painel = $_POST["painelbernardo_idpainelbernardo"] ?? "";
-        $mac    = $_POST["macbernardo_idmacbernardo"] ?? "";
-        $led    = $_POST["ledbernardo_idledbernardo"] ?? "";
-        $ledr   = $_POST["ledr"] ?? "";
-        $ledg   = $_POST["ledg"] ?? "";
-        $ledb   = $_POST["ledb"] ?? "";
-
-        if ($painel !== "" && $mac !== "" && $led !== "" && $ledr !== "" && $ledg !== "" && $ledb !== "") {
-            $sql = "INSERT INTO combinabernardo
-                        (painelbernardo_idpainelbernardo, macbernardo_idmacbernardo, ledbernardo_idledbernardo, ledr, ledg, ledb)
-                    VALUES
-                        (:painel, :mac, :led, :ledr, :ledg, :ledb)";
-            $stmt = $conn->prepare($sql);
-            $stmt->bindValue(":painel", $painel);
-            $stmt->bindValue(":mac", $mac);
-            $stmt->bindValue(":led", $led);
-            $stmt->bindValue(":ledr", $ledr);
-            $stmt->bindValue(":ledg", $ledg);
-            $stmt->bindValue(":ledb", $ledb);
-            $stmt->execute();
-
-            // Redireciona para evitar reinclusão com F5
-            header("Location: " . $_SERVER['PHP_SELF'] . "?status=sucesso");
-            exit();
-        } else {
-            $erro = "Preencha todos os campos.";
-        }
-    }
-} catch (PDOException $e) {
-    $erro = "Erro no banco: " . $e->getMessage();
 }
 
-// Monta as <option> de um select, marcando a selecionada
-function opcoes(array $lista, string $coluna, $selecionado = null): string
-{
-    $html = "";
-    foreach ($lista as $item) {
-        $valor = (string)$item[$coluna];
-        $marcado = ($selecionado !== null && $valor === (string)$selecionado) ? " selected" : "";
-        $html .= '<option value="' . htmlspecialchars($valor) . '"' . $marcado . '>'
-               . htmlspecialchars($item['nome']) . '</option>';
-    }
-    return $html;
+// DELETE
+if (isset($_GET["delete"])) {
+    $idledbernardo = $_GET["delete"];
+    $sql = "DELETE FROM ledbernardo WHERE idledbernardo = :idledbernardo";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindParam(":idledbernardo", $idledbernardo);
+    $stmt->execute();
+    
+    header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
 }
 
-// ===== Listas para os selects =====
-$listapainel = $conn->query("SELECT idpainelbernardo, nome FROM painelbernardo ORDER BY nome")->fetchAll(PDO::FETCH_ASSOC);
-$listamac    = $conn->query("SELECT idmacbernardo, nome FROM macbernardo ORDER BY nome")->fetchAll(PDO::FETCH_ASSOC);
-$listaled    = $conn->query("SELECT idledbernardo, nome FROM ledbernardo ORDER BY nome")->fetchAll(PDO::FETCH_ASSOC);
+// UPDATE
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["acao"]) && $_POST["acao"] === "update") {
+    $idledbernardo = $_POST["idledbernardo"];
+    $novoNome = $_POST["novoNome"];
+    $novopinor = $_POST["novopinor"];
+    $novopinog = $_POST["novopinog"];
+    $novopinob = $_POST["novopinob"];
 
-// ===== Lista de combinações =====
-$sql = "SELECT combinabernardo.idcombinabernardo AS id,
-               combinabernardo.painelbernardo_idpainelbernardo AS painel_id,
-               combinabernardo.macbernardo_idmacbernardo AS mac_id,
-               combinabernardo.ledbernardo_idledbernardo AS led_id,
-               combinabernardo.ledr, combinabernardo.ledg, combinabernardo.ledb,
-               painelbernardo.datainicio, painelbernardo.datafim
-        FROM combinabernardo
-        JOIN painelbernardo ON combinabernardo.painelbernardo_idpainelbernardo = painelbernardo.idpainelbernardo
-        JOIN macbernardo    ON combinabernardo.macbernardo_idmacbernardo = macbernardo.idmacbernardo
-        JOIN ledbernardo    ON combinabernardo.ledbernardo_idledbernardo = ledbernardo.idledbernardo
-        ORDER BY combinabernardo.idcombinabernardo DESC";
-$combinacoes = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    $sql = "UPDATE ledbernardo SET nome=:novoNome, pinor=:novopinor, pinog=:novopinog, pinob=:novopinob WHERE idledbernardo = :idledbernardo";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindParam(":novoNome", $novoNome);
+    $stmt->bindParam(":novopinor", $novopinor);
+    $stmt->bindParam(":novopinog", $novopinog);
+    $stmt->bindParam(":novopinob", $novopinob);
+    $stmt->bindParam(":idledbernardo", $idledbernardo); 
+    $stmt->execute();
 
-$status = $_GET["status"] ?? "";
+    header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+}
 ?>
-<!DOCTYPE html>
-<html lang="pt-br">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Combinações</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="container">  
+        <form method="post" action="">
+            <label>Nome:</label>
+            <input type="text" name="nome" required><br><br>
+            
+            <label>pinor:</label>
+            <input type="text" name="pinor" required><br><br>
 
-<?php if ($status === "sucesso"): ?>
-    <p style="color: green;">Registro salvo com sucesso!</p>
-<?php elseif ($status === "atualizado"): ?>
-    <p style="color: green;">Registro atualizado!</p>
-<?php elseif ($status === "semalteracao"): ?>
-    <p style="color: #b45309;">Nada mudou: os valores enviados já eram os mesmos que estavam salvos.</p>
-<?php elseif ($status === "deletado"): ?>
-    <p style="color: green;">Registro excluído!</p>
-<?php endif; ?>
+            <label>pinog:</label>
+            <input type="text" name="pinog" required><br><br>
+            
+            <label>pinob:</label>
+            <input type="text" name="pinob" required><br><br>
 
-<?php if ($erro !== ""): ?>
-    <p style="color: red;"><?= htmlspecialchars($erro) ?></p>
-<?php endif; ?>
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
 
-<!-- Formulário -->
-<div class="container">
-    <form method="post" action="">
-        <label>Painel:</label>
-        <select name="painelbernardo_idpainelbernardo" required>
-            <option value="">Selecione...</option>
-            <?= opcoes($listapainel, 'idpainelbernardo') ?>
-        </select>
-
-        <label>MAC:</label>
-        <select name="macbernardo_idmacbernardo" required>
-            <option value="">Selecione...</option>
-            <?= opcoes($listamac, 'idmacbernardo') ?>
-        </select>
-
-        <label>LED:</label>
-        <select name="ledbernardo_idledbernardo" required>
-            <option value="">Selecione...</option>
-            <?= opcoes($listaled, 'idledbernardo') ?>
-        </select>
-
-        <label>LED R:</label>
-        <input type="number" name="ledr" min="0" required>
-
-        <label>LED G:</label>
-        <input type="number" name="ledg" min="0" required>
-
-        <label>LED B:</label>
-        <input type="number" name="ledb" min="0" required>
-
-        <button type="submit">Salvar</button>
-    </form>
-</div>
-
-<!-- Lista -->
-<div class="containerlista">
-    <h3>Lista combina</h3>
-    <table>
-        <?php foreach ($combinacoes as $row): ?>
-            <tr>
-                <td>
-                    <form method="post" action="">
-                        <input type="hidden" name="acao" value="update">
-                        <input type="hidden" name="idaltera" value="<?= htmlspecialchars($row['id']) ?>">
-
-                        <label>Painel
-                            <select name="novopainel" required>
-                                <?= opcoes($listapainel, 'idpainelbernardo', $row['painel_id']) ?>
-                            </select>
-                        </label>
-                        <label>MAC
-                            <select name="novomac" required>
-                                <?= opcoes($listamac, 'idmacbernardo', $row['mac_id']) ?>
-                            </select>
-                        </label>
-                        <label>LED
-                            <select name="novoled" required>
-                                <?= opcoes($listaled, 'idledbernardo', $row['led_id']) ?>
-                            </select>
-                        </label>
-                        <label>Red
-                            <input type="number" name="novoledr" min="0" required value="<?= htmlspecialchars($row['ledr']) ?>">
-                        </label>
-                        <label>Green
-                            <input type="number" name="novoledg" min="0" required value="<?= htmlspecialchars($row['ledg']) ?>">
-                        </label>
-                        <label>Blue
-                            <input type="number" name="novoledb" min="0" required value="<?= htmlspecialchars($row['ledb']) ?>">
-                        </label>
-                        <label>Início (do painel)
-                            <input type="text" value="<?= htmlspecialchars($row['datainicio']) ?>" disabled>
-                        </label>
-                        <label>Fim (do painel)
-                            <input type="text" value="<?= htmlspecialchars($row['datafim']) ?>" disabled>
-                        </label>
-
-                        <button type="submit">Atualizar</button>
+    <div class="container">
+        <h3>Leds</h3>
+        <table border="1">
+        <?php
+        $sql = 'SELECT idledbernardo, nome, pinor, pinog, pinob FROM ledbernardo';
+        $resultado = $conn->query($sql);
+        foreach ($resultado as $row) {
+            echo "<tr>";
+            echo "<td>
+                    <!-- Formulário UPDATE -->
+                    <form method='post' action='' style='display:inline;'>
+                        <input type='hidden' name='acao' value='update'>
+                        <input type='hidden' name='idledbernardo' value='{$row['idledbernardo']}'>
+                        <label>Nome:<input type='text' name='novoNome' value='{$row['nome']}'></label>
+                        <label>pinor:<input type='text' name='novopinor' value='{$row['pinor']}'></label><br>
+                        <label>pinog:<input type='text' name='novopinog' value='{$row['pinog']}'></label>
+                        <label>pinob:<input type='text' name='novopinob' value='{$row['pinob']}'></label>
+                        <br><button type='submit'>Atualizar</button>
                     </form>
-
-                    <a href="?delete=<?= htmlspecialchars($row['id']) ?>" onclick="return confirm('Deseja excluir?')">Excluir</a>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
-</div>
-
+                    <!-- Link DELETE -->
+                    <a href='?delete={$row['idledbernardo']}' onclick=\"return confirm('Deseja excluir?')\">Excluir</a>
+                  </td>";
+            echo "</tr>";
+        }
+        ?>  
+        </table>
+    </div>
 </body>
 </html>
