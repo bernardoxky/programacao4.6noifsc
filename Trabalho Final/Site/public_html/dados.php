@@ -16,7 +16,7 @@ return [
             'descricao' => 'Estudante do TDS no IFSC Câmpus Chapecó.',
             'foto'      => '',
             'cor'       => '#c2410c',
-            'links'     => ['instagram' => 'https://instagram.com/amandha_wy', 'github' => 'https://github.com/AmandhaVeiga81', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => ''],
+            'links'     => ['instagram' => 'https://instagram.com/amandha_wy', 'github' => 'https://github.com/AmandhaVeiga81', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => 'amandhaveigaantunes@gmail.com'],
         ],
         [
             'nome'      => 'Bernardo Lamperti',
@@ -48,7 +48,7 @@ return [
             'descricao' => 'Estudante do TDS no IFSC Câmpus Chapecó.',
             'foto'      => '',
             'cor'       => '#b4234a',
-            'links'     => ['instagram' => 'https://instagram.com/pedro_sudatti', 'github' => 'https://github.com/PH-Sudatti', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => ''],
+            'links'     => ['instagram' => 'https://instagram.com/pedro_sudatti', 'github' => 'https://github.com/PH-Sudatti', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => 'pedrohsudati@gmai.com'],
         ],
         [
             'nome'      => 'Valentina Povala',
@@ -56,7 +56,7 @@ return [
             'descricao' => 'Estudante do TDS no IFSC Câmpus Chapecó..',
             'foto'      => '',
             'cor'       => '#0e7490',
-            'links'     => ['instagram' => '', 'github' => 'https://github.com/Valen-pv', 'linkedin' => '', 'lattes' => 'http://lattes.cnpq.br/2218732576111767', 'site' => '', 'email' => ''],
+            'links'     => ['instagram' => '', 'github' => 'https://github.com/Valen-pv', 'linkedin' => '', 'lattes' => 'http://lattes.cnpq.br/2218732576111767', 'site' => '', 'email' => 'vidrodecristal1@gmail.com'],
         ],
     ],
 
