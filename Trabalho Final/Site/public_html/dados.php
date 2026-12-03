@@ -16,7 +16,7 @@ return [
             'descricao' => 'Estudante do TDS no IFSC Câmpus Chapecó.',
             'foto'      => '',
             'cor'       => '#c2410c',
-            'links'     => ['instagram' => '', 'github' => 'https://github.com/AmandhaVeiga81', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => ''],
+            'links'     => ['instagram' => 'https://instagram.com/amandha_wy', 'github' => 'https://github.com/AmandhaVeiga81', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => ''],
         ],
         [
             'nome'      => 'Bernardo Lamperti',
@@ -48,7 +48,7 @@ return [
             'descricao' => 'Estudante do TDS no IFSC Câmpus Chapecó.',
             'foto'      => '',
             'cor'       => '#b4234a',
-            'links'     => ['instagram' => '', 'github' => 'https://github.com/PH-Sudatti', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => ''],
+            'links'     => ['instagram' => 'https://instagram.com/pedro_sudatti', 'github' => 'https://github.com/PH-Sudatti', 'linkedin' => '', 'lattes' => '', 'site' => '', 'email' => ''],
         ],
         [
             'nome'      => 'Valentina Povala',
