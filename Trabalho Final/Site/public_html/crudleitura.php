@@ -9,7 +9,7 @@ crud([
     'pk'        => 'idleitura',
     'campos'    => [
         'mac_idmac'       => ['label' => 'Placa (MAC)', 'tipo' => 'select', 'obrigatorio' => true,
-                              'fk' => ['mac', 'idmac', "CONCAT(idmac, ' - ', IFNULL(nome, ''))"]],
+                              'fk' => ['macpav', 'idmacpav', "CONCAT(idmacpav, ' - ', IFNULL(nome, ''))"]],
         'sensor_idsensor' => ['label' => 'Sensor', 'tipo' => 'select', 'obrigatorio' => true,
                               'fk' => ['sensor', 'idsensor', "CONCAT(idsensor, ' - ', IFNULL(nome, ''))"]],
         'datahora'        => ['label' => 'Data e hora', 'tipo' => 'datetime', 'agora' => true, 'dica' => 'Vazio = agora'],

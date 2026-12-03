@@ -27,7 +27,9 @@ SET time_zone = "+00:00";
 -- Estrutura para tabela `machasultrassonicopav`
 --
 
+
 CREATE TABLE `machasultrassonicopav` (
+  `idleitura` int(10) UNSIGNED NOT NULL,
   `sensorpav_idsensorpav` int(10) UNSIGNED NOT NULL,
   `macpav_idmacpav` int(10) UNSIGNED NOT NULL,
   `datahora` datetime DEFAULT NULL,
@@ -41,6 +43,7 @@ CREATE TABLE `machasultrassonicopav` (
 --
 
 CREATE TABLE `macpav` (
+  
   `idmacpav` int(10) UNSIGNED NOT NULL,
   `nome` varchar(20) DEFAULT NULL,
   `ativo` tinyint(1) DEFAULT NULL,
