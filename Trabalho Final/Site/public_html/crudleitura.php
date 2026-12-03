@@ -5,7 +5,7 @@ require_once __DIR__ . '/crud_lib.php';
 crud([
     'titulo'    => 'Leituras (leitura)',
     'descricao' => 'Medições do sensor (valor = distância em cm). Os triggers recusam leituras de placa/sensor inativo e atualizam os contadores. Mostra as 300 mais recentes.',
-    'tabela'    => 'leitura',
+    'tabela'    => 'machasultrassonicopav',
     'pk'        => 'idleitura',
     'campos'    => [
         'mac_idmac'       => ['label' => 'Placa (MAC)', 'tipo' => 'select', 'obrigatorio' => true,
