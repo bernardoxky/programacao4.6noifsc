@@ -7,32 +7,32 @@ exigir_login();
 
 $erro = '';
 try {
-    $placas   = linhas('SELECT COUNT(*) AS total, COALESCE(SUM(ativo = 1), 0) AS ativas FROM mac')[0];
-    $sensores = linhas('SELECT COUNT(*) AS total, COALESCE(SUM(ativo = 1), 0) AS ativos FROM sensor')[0];
+    $placas   = linhas('SELECT COUNT(*) AS total, COALESCE(SUM(ativo = 1), 0) AS ativas FROM macpav')[0];
+    $Sensores = linhas('SELECT COUNT(*) AS total, COALESCE(SUM(ativo = 1), 0) AS ativos FROM sensorpav')[0];
     $total    = (int)linhas('SELECT COUNT(*) AS n FROM leitura')[0]['n'];
 
-    $ultimas = linhas("SELECT l.idleitura, l.datahora, l.valor, l.mac_idmac, m.nome AS placa, s.nome AS sensor
-                         FROM leitura l
-                         JOIN mac m ON m.idmac = l.mac_idmac
-                         JOIN sensor s ON s.idsensor = l.sensor_idsensor
-                        ORDER BY l.idleitura DESC LIMIT 15");
+    $ultimas = linhas("SELECT machasultrassonicopav.idleitura, machasultrassonicopav.datahora, machasultrassonicopav.valor, machasultrassonicopav.macpav_idmacpav, macpav.nome AS placa, sensor.nome AS sensorpav
+                         FROM machasultrassonicopav
+                         JOIN macpav ON mac.idmacpav = machasultrassonicopav.macpav_idmacpav
+                         JOIN sensorpav ON sensorpav.idsensorpav = machasultrassonicav.sensorpav_idsensorpav
+                        ORDER BY machasultrassonicopav.idleitura DESC LIMIT 15");
 
     $serie = array_reverse(array_map('intval', array_column(
         linhas('SELECT valor FROM leitura WHERE valor IS NOT NULL ORDER BY idleitura DESC LIMIT 40'), 'valor')));
 
-    $vigentes = linhas("SELECT p.distmin, p.distmax, p.mensagem, c.ledr, c.ledg, c.ledb, c.buzzertom, c.mac_idmac
-                          FROM combina c JOIN painel p ON p.idpainel = c.painel_idpainel
-                          JOIN sensor s ON s.idsensor = p.sensor_idsensor
-                         WHERE s.ativo = 1 AND p.distmin IS NOT NULL AND p.distmax IS NOT NULL
-                           AND NOW() BETWEEN COALESCE(p.datainicio, '1000-01-01') AND COALESCE(p.datafim, '9999-12-31')
-                         ORDER BY c.mac_idmac, p.distmin");
-    $primeiroMac = linhas('SELECT idmac FROM mac ORDER BY idmac LIMIT 1');
+    $vigentes = linhas("SELECT sensorpav.distancia, rgbpav.cor, rgbpav.pino, machasultrassonicopav.buzzer_tom, machasultrassonicopav.macpav_idmacpav
+                          FROM machasultrassonicopav JOIN sensorpav ON sensorpav.idsensor = machasultrassonicopav.sensorpav_idsensorpav
+                          JOIN sensorpav ON sensorpav.idsensorpav = machasultrassonicopav.sensorpav_idsensorpav
+                         WHERE sensor.ativo = 1 AND machasultrassonicopav.distancia IS NOT NULL
+                           AND (machasultrassonicopav.datainicio, '1000-01-01')
+                         ORDER BY c.macpav_idmacpav, machasultrassonico.distancia");
+    $primeiroMac = linhas('SELECT idmacpav FROM macpav ORDER BY idmacpav LIMIT 1');
 } catch (Throwable $e) {
     $erro = 'Não foi possível ler o banco: ' . $e->getMessage();
     $placas = ['total' => 0, 'ativas' => 0];
-    $sensores = ['total' => 0, 'ativos' => 0];
+    $Sensores = ['total' => 0, 'ativos' => 0];
     $total = 0;
-    $ultimas = $serie = $vigentes = $primeiroMac = [];
+    $ultimas = $serie = $vigentes = $primeiromacpav = [];
 }
 
 // gráfico simples (SVG) com as últimas leituras
@@ -77,8 +77,8 @@ topo('Painel', '<meta http-equiv="refresh" content="10">');
       <tbody>
       <?php foreach ($ultimas as $l): ?>
         <tr><td><?= (int)$l['idleitura'] ?></td><td><?= h($l['datahora']) ?></td>
-            <td><?= h($l['mac_idmac']) ?> <small class="mut"><?= h($l['placa']) ?></small></td>
-            <td><?= h($l['sensor']) ?></td><td><?= h($l['valor']) ?></td></tr>
+            <td><?= h($l['macpav_idmacpav']) ?> <small class="mut"><?= h($l['placa']) ?></small></td>
+            <td><?= h($l['sensorpav']) ?></td><td><?= h($l['valor']) ?></td></tr>
       <?php endforeach; ?>
       <?php if (!$ultimas): ?><tr><td colspan="5" class="mut">Nenhuma leitura ainda.</td></tr><?php endif; ?>
       </tbody>
@@ -93,7 +93,7 @@ topo('Painel', '<meta http-equiv="refresh" content="10">');
       <thead><tr><th>Placa</th><th>Faixa (cm)</th><th>Mensagem</th><th>Cor</th><th>Buzzer</th></tr></thead>
       <tbody>
       <?php foreach ($vigentes as $v): ?>
-        <tr><td><?= h($v['mac_idmac']) ?></td><td><?= h($v['distmin']) ?> a <?= h($v['distmax']) ?></td>
+        <tr><td><?= h($v['macpav_idmacpav']) ?></td><td><?= h($v['distmin']) ?> a <?= h($v['distmax']) ?></td>
             <td><code><?= h($v['mensagem']) ?></code></td>
             <td><span class="amostra" style="background:rgb(<?= (int)$v['ledr'] ?>,<?= (int)$v['ledg'] ?>,<?= (int)$v['ledb'] ?>)"></span></td>
             <td><?= (int)$v['buzzertom'] > 0 ? h($v['buzzertom']) . ' Hz' : 'sem som' ?></td></tr>
@@ -103,6 +103,6 @@ topo('Painel', '<meta http-equiv="refresh" content="10">');
     </table>
   </div>
   <p><a class="botao-sec" href="faixas.php">Programar display</a>
-     <?php if ($primeiroMac): ?><a class="botao-sec" href="getjson.php?mac=<?= urlencode($primeiroMac[0]['idmac']) ?>" target="_blank">Ver o JSON que o ESP recebe</a><?php endif; ?></p>
+     <?php if ($primeiroMac): ?><a class="botao-sec" href="getjson.php?macpav=<?= urlencode($primeiroMac[0]['idmacpav']) ?>" target="_blank">Ver o JSON que o ESP recebe</a><?php endif; ?></p>
 </section>
 <?php rodape(); ?>
