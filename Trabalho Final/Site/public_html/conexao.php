@@ -4,19 +4,19 @@
  * EDITE as constantes abaixo antes de subir para o servidor.
  */
 
-//const DB_HOST = 'localhost';
-//const DB_USER = 'u616938032_6noifsc';
-//const DB_PASS = 'TrabalhoFinal2026';
-//const DB_NAME = 'u616938032_ProjetoFinal';
+const DB_HOST = 'localhost';
+const DB_USER = 'u616938032_6noifsc';
+const DB_PASS = 'TrabalhoFinal2026';
+const DB_NAME = 'u616938032_ProjetoFinal';
 
 //padrão ser localhost, mas pode ser o IP da porta que o DB estiver
-const DB_HOST = 'localhost';
+//const DB_HOST = 'localhost';
 // padrão é root, mas pode ser diferente(se criada)
-const DB_USER = 'root';
+//const DB_USER = 'root';
 // padrão não ter nada, mas pode ser adicionada
-const DB_PASS = '';
+//const DB_PASS = '';
 //nome do BD criado, sempre observar esse
-const DB_NAME = 'trabalho_final';
+//const DB_NAME = 'trabalho_final';
 
 // Senha para entrar no painel e nos CRUDs (o ESP NÃO usa senha). TROQUE!
 const PAINEL_SENHA = 'trabalhofinal';
